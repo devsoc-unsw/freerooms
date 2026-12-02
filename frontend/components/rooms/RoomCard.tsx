@@ -105,18 +105,26 @@ const WidgetRow = styled(Stack)(({ theme }) => ({
   flexDirection: "row",
   alignItems: "center",
   gap: theme.space.xs,
+  minWidth: 0,
 }));
 
 const Widget = styled(Stack)(({ theme }) => ({
   flexDirection: "row",
   alignItems: "center",
   gap: theme.space.xs,
+  flexShrink: 0,
   padding: `${theme.space.xs}px ${theme.space.sm}px`,
   borderRadius: theme.radius.pill,
   backgroundColor: theme.colours.accent.quaternary,
   fontSize: theme.typography.body2.fontSize,
-  "& svg": { fontSize: "1.1em" },
+  "& svg": { fontSize: "1.1em", flexShrink: 0 },
 }));
+
+// Longer pills (room type, ID) shrink and cut their text with an ellipsis to prevent wrapping
+const FlexibleWidget = styled(Widget)({
+  flexShrink: 1,
+  minWidth: 0,
+});
 
 const UtilitiesToggle = styled(Stack, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -171,6 +179,8 @@ const RoomCard: React.FC<RoomCardProps> = (props) => {
   const favourite = isFavourite(room.id);
   const rating = roundRating(ratings?.overallRating ?? 0);
   const location = getRoomLocationLabel(room.id, buildingId, building?.name);
+  const usageLabel = translateRoomUsage(room.usage);
+  const idLabel = room.school !== " " ? "ID Required" : "ID Not Required";
 
   return (
     <StyledCard variant="outlined">
@@ -276,18 +286,18 @@ const RoomCard: React.FC<RoomCardProps> = (props) => {
                 <GroupOutlinedIcon />
                 <Typography variant="metadata">{room.capacity}</Typography>
               </Widget>
-              <Widget>
+              <FlexibleWidget>
                 <MeetingRoomOutlinedIcon />
-                <Typography variant="metadata">
-                  {translateRoomUsage(room.usage)}
+                <Typography variant="metadata" noWrap title={usageLabel}>
+                  {usageLabel}
                 </Typography>
-              </Widget>
-              <Widget>
+              </FlexibleWidget>
+              <FlexibleWidget>
                 <BadgeOutlinedIcon />
-                <Typography variant="metadata">
-                  {room.school !== " " ? "ID Required" : "ID Not Required"}
+                <Typography variant="metadata" noWrap title={idLabel}>
+                  {idLabel}
                 </Typography>
-              </Widget>
+              </FlexibleWidget>
             </WidgetRow>
           </>
         </CardContent>
@@ -331,7 +341,7 @@ const RoomCard: React.FC<RoomCardProps> = (props) => {
         <Collapse in={utilitiesOpen} timeout="auto" unmountOnExit>
           <Box
             sx={(theme) => ({
-              padding: `0 ${theme.space.md}px ${theme.space.sm}px`,
+              padding: `${theme.space.md}px ${theme.space.md}px ${theme.space.sm}px`,
             })}
           >
             <RoomUtilityTags roomId={room.id} compact />

@@ -115,6 +115,7 @@ const DetailPillText = styled(Typography)<TypographyProps>(({ theme }) => ({
   fontSize: 12,
   fontWeight: 550,
   lineHeight: 0.3,
+  whiteSpace: "nowrap",
   color: theme.colours.accent.primary,
   display: "flex",
   alignItems: "center",
