@@ -331,7 +331,7 @@ const RoomCard: React.FC<RoomCardProps> = (props) => {
         <Collapse in={utilitiesOpen} timeout="auto" unmountOnExit>
           <Box
             sx={(theme) => ({
-              padding: `0 ${theme.space.md}px ${theme.space.sm}px`,
+              padding: `${theme.space.md}px ${theme.space.md}px ${theme.space.sm}px`,
             })}
           >
             <RoomUtilityTags roomId={room.id} compact />
